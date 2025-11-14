@@ -1,0 +1,18 @@
+clc;
+close all;
+clear all;
+M=52
+for i=M*50
+r=i;
+a=['1 ' int2str(r)  ' super.txt'];
+Data=textread(a);
+b=Data(:,1);
+% [jj,oo]=poissfit(b);%nbinfit(b);
+[jj,oo]=nbinfit(b);
+x=0:1:10;
+y=poisspdf(x,jj);
+% y=nbinpdf(x,jj(1),jj(2));
+plot(x,y,'*')
+hold on 
+histogram(b,'Normalization','pdf')
+end
